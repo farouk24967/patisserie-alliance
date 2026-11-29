@@ -111,6 +111,20 @@
   const OCC = { macommande: '🛍️', anniv: '🎂', fiancailles: '💍', mariage: '💐', autre: '✨' };
   const drawModes = () => { choices('mode', ['ici', 'emporter'], mode, k => { mode = k; drawModes(); }); $('tablebox').hidden = mode !== 'ici'; $('nombox').classList.toggle('full', mode !== 'ici'); };
 
+  // Les numéros WhatsApp (un par magasin) : le client choisit
+  const numbers = () => (window.MAGASINS || []).filter(m => m.whatsapp);
+  let shopIndex = 0;
+  const pickNumber = () => $('wachoix').showModal();
+  function drawNumbers() {
+    $('rshops').replaceChildren(...numbers().map((m, i) => {
+      const b = btn('', '', () => { shopIndex = i; drawNumbers(); preview(); });
+      b.append(el('b', { textContent: m.nom, dir: 'ltr' }), el('span', { textContent: m.tel, dir: 'ltr' }));
+      b.setAttribute('aria-pressed', i === shopIndex); return b;
+    }));
+    $('walist').replaceChildren(...numbers().map(m => el('a', { className: 'link', href: 'https://wa.me/' + m.whatsapp, target: '_blank', rel: 'noopener', onclick: () => $('wachoix').close() },
+      el('i', { textContent: '💬' }), el('div', {}, el('b', { textContent: m.nom, dir: 'ltr' }), el('small', { textContent: t(m.adresse) || m.adresse }), el('small', { textContent: m.tel, dir: 'ltr' })))));
+  }
+
   // Réservation envoyée sur WhatsApp
   let tab = 'formulaire', people = 0;
   function message() {
@@ -122,8 +136,10 @@
   function preview() {
     const m = message();
     $('rnb').textContent = people || '–'; $('rmsg').textContent = m;
-    if (m) $('rsend').href = 'https://wa.me/' + S.WHATSAPP + '?text=' + encodeURIComponent(m); else $('rsend').removeAttribute('href');
-    $('rsend').setAttribute('aria-disabled', !m);
+    const shop = numbers()[shopIndex];
+    if (m && shop) $('rsend').href = 'https://wa.me/' + shop.whatsapp + '?text=' + encodeURIComponent(m); else $('rsend').removeAttribute('href');
+    if (shop) $('rcall').href = 'tel:+' + shop.whatsapp;
+    $('rsend').setAttribute('aria-disabled', !m || !shop);
   }
   function drawTabs() {
     choices('rtabs', ['formulaire', 'libre'], tab, k => { tab = k; drawTabs(); });
@@ -159,13 +175,14 @@
     $('appel').href = 'tel:' + tel;
     const list = [
       ['📞', t('appeler'), S.TELEPHONE, 'tel:' + tel],
-      ['💬', 'WhatsApp', S.TELEPHONE, S.WHATSAPP && 'https://wa.me/' + S.WHATSAPP],
+      ['💬', 'WhatsApp', t('choisirNum'), numbers().length && '#whatsapp'],
       ['📘', 'Facebook', t('suivre'), S.FACEBOOK], ['📸', 'Instagram', t('suivre'), S.INSTAGRAM],
       ['🎵', 'TikTok', t('suivre'), S.TIKTOK], ['⭐', t('avis'), 'Google', S.AVIS_GOOGLE],
       ['✉️', t('email'), S.EMAIL, S.EMAIL && 'mailto:' + S.EMAIL]
     ].filter(x => x[3]);
     $('links').replaceChildren(...list.map(([icon, title, sub, href]) => {
       const a = el('a', { className: 'link', href }, el('i', { textContent: icon }), el('div', {}, el('b', { textContent: title }), el('small', { textContent: sub, dir: sub === S.TELEPHONE ? 'ltr' : 'auto', style: sub === S.TELEPHONE && lang === 'ar' ? 'text-align:right' : '' })), el('span', { textContent: lang === 'ar' ? '‹' : '›' }));
+      if (href === '#whatsapp') a.onclick = e => { e.preventDefault(); pickNumber(); };
       if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener'; }
       return a;
     }));
@@ -173,9 +190,10 @@
 
   // Logos des réseaux sociaux dans le pied de page (seulement ceux qui ont un lien)
   function socials() {
-    const list = [['Facebook', 'facebook-f', S.FACEBOOK], ['Instagram', 'instagram', S.INSTAGRAM], ['TikTok', 'tiktok', S.TIKTOK], ['WhatsApp', 'whatsapp', S.WHATSAPP && 'https://wa.me/' + S.WHATSAPP]].filter(x => x[2]);
+    const list = [['Facebook', 'facebook-f', S.FACEBOOK], ['Instagram', 'instagram', S.INSTAGRAM], ['TikTok', 'tiktok', S.TIKTOK], ['WhatsApp', 'whatsapp', numbers().length && '#whatsapp']].filter(x => x[2]);
     $('socials').replaceChildren(...list.map(([name, icon, href]) => {
       const a = el('a', { href, target: '_blank', rel: 'noopener', title: name }, el('i', { className: 'fa-brands fa-' + icon }));
+      if (href === '#whatsapp') { a.removeAttribute('target'); a.onclick = e => { e.preventDefault(); pickNumber(); }; }
       a.setAttribute('aria-label', name); return a;
     }));
   }
@@ -230,10 +248,9 @@
     [...$('langs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
     $('occ').replaceChildren(...Object.keys(OCC).filter(k => k !== 'macommande').map(k => el('button', { type: 'button', onclick: () => reserve(k) }, el('span', { textContent: OCC[k] }), t(k))));
     $('rlibre').placeholder = t('libre'); $('rlibre').setAttribute('aria-label', t('libre'));
-    drawModes(); drawTypes(); drawTabs(); socials(); avis(); shops(); footerShops(); links(); status(); menu(); basket(); sticky();
-    const tel = $('appel').href; $('rcall').href = tel;
-    $('wafloat').hidden = !S.WHATSAPP; $('wafloat').href = 'https://wa.me/' + S.WHATSAPP;
-    document.querySelectorAll('[data-resa]').forEach(b => b.hidden = !S.WHATSAPP);
+    drawModes(); drawTypes(); drawNumbers(); drawTabs(); socials(); avis(); shops(); footerShops(); links(); status(); menu(); basket(); sticky();
+    $('wafloat').hidden = !numbers().length;
+    document.querySelectorAll('[data-resa]').forEach(b => b.hidden = !numbers().length);
   }
   const sticky = () => document.documentElement.style.setProperty('--top', document.querySelector('.top').offsetHeight + 'px');
 
@@ -265,6 +282,7 @@
   };
   loadReviews();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loadReviews(); });
+  $('wafloat').onclick = e => { e.preventDefault(); pickNumber(); };
   $('rdate').min = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Algiers' });
   window.addEventListener('resize', sticky);
   setInterval(status, 60000);

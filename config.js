@@ -10,7 +10,6 @@ window.CONFIG = {
 window.SITE = {
   TELEPHONE: "0541 41 30 42",
   EMAIL: "patisserieallince1@gmail.com",
-  WHATSAPP: "213541413042",    // format international sans +, ex. 213XXXXXXXXX
   FACEBOOK: "",    // lien complet de la page
   INSTAGRAM: "",
   TIKTOK: "",
@@ -21,6 +20,6 @@ window.SITE = {
 
 // Les magasins (position Google Maps). La première position correspond au 0541 41 30 42.
 window.MAGASINS = [
-  { nom: "Pâtisserie Alliance 1", adresse: "adr1", tel: "0541 41 30 42", lat: 35.3014464, lng: -1.3794176, placeId: "ChIJLQ1yK9MleQ0R5qGHKqDUvtw" },
-  { nom: "Pâtisserie Alliance 2", adresse: "adr2", tel: "0652 30 76 06", lat: 35.3041953, lng: -1.3597135, placeId: "ChIJ3zAdf5MveQ0RciCdeYdfcPY" }
+  { nom: "Pâtisserie Alliance 1", adresse: "adr1", tel: "0541 41 30 42", lat: 35.3014464, lng: -1.3794176, placeId: "ChIJLQ1yK9MleQ0R5qGHKqDUvtw", whatsapp: "213541413042" },
+  { nom: "Pâtisserie Alliance 2", adresse: "adr2", tel: "0652 30 76 06", lat: 35.3041953, lng: -1.3597135, placeId: "ChIJ3zAdf5MveQ0RciCdeYdfcPY", whatsapp: "213652307606" }
 ];

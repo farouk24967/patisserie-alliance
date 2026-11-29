@@ -149,3 +149,5 @@ footer.site{background:linear-gradient(160deg,var(--prune),#5c1343);text-align:s
 .cols .socials{justify-content:flex-start;margin:18px 0 0}.cols #fshops p{margin-bottom:14px;overflow-wrap:anywhere}
 .bottom{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff2b;padding-top:20px;font-size:13px}
 @media(max-width:760px){footer.site{text-align:center}.cta{justify-content:center;text-align:center}.cta h2{text-align:center}.cols{grid-template-columns:1fr}.cols .socials{justify-content:center}.cols #fshops a[dir]{text-align:center}.bottom{justify-content:center}}
+.pickshop{font-weight:800;margin-top:14px}.choice.numbers{margin:8px 0 0}.choice.numbers button{flex:1;min-width:180px;border-radius:18px;white-space:normal}.numbers b,.numbers span{display:block}
+#walist{display:grid;gap:12px}#walist small{display:block}

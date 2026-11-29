@@ -5,7 +5,7 @@
 <meta name="description" content="Pâtisserie Alliance à Béni-Saf : deux magasins. Découvrez la carte.">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,600;0,700;1,500&family=Nunito:wght@400;700;800&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-<link rel="stylesheet" href="style.css?v=1795987686">
+<link rel="stylesheet" href="style.css?v=1795987806">
 </head><body>
 <div class="top"><div class="bar">
 <a class="logo" href="#accueil">Alliance</a>
@@ -38,7 +38,7 @@
 </div>
 <div class="w bottom"><span dir="ltr">© 2026 Pâtisserie Alliance · Béni-Saf</span><a href="#accueil" data-t="haut"></a></div>
 </footer>
-<a id="wafloat" target="_blank" rel="noopener" aria-label="WhatsApp" hidden>💬</a>
+<a id="wafloat" href="#whatsapp" role="button" aria-label="WhatsApp" hidden>💬</a>
 <button id="cartbar" hidden></button>
 
 <dialog id="fiche"><button type="button" class="x over" data-close>✕</button><img id="fimg" alt=""><h3 id="fnom" dir="auto"></h3><p id="fdesc" dir="auto"></p><p class="note" id="fingr"></p><div class="total"><span id="fprix"></span><div class="stepper"><button type="button" id="fmoins">−</button><b id="fqte">1</b><button type="button" id="fplus">+</button></div></div><button type="button" class="btn" id="fadd"></button></dialog>
@@ -60,6 +60,7 @@
 <label class="full"><span data-t="prenom"></span><input class="field" id="rnom" maxlength="40"></label>
 <label class="full"><span data-t="details"></span><textarea class="field" id="rdet" rows="2" maxlength="300"></textarea></label></div></div>
 <div id="libre" hidden><textarea class="field" id="rlibre" rows="6" maxlength="600"></textarea></div>
+<p class="pickshop" data-t="choisirNum"></p><div class="choice numbers" id="rshops"></div>
 <div class="preview"><small data-t="apercu"></small><div id="rmsg" dir="auto"></div></div>
 <a class="btn wa" id="rsend" target="_blank" rel="noopener" data-t="whatsapp"></a><a class="btn o" id="rcall" data-t="appeler"></a></dialog>
 
@@ -69,8 +70,10 @@
 <label class="full"><span data-t="votreAvis"></span><textarea class="field" id="atexte" required minlength="3" maxlength="300" rows="3"></textarea></label></div>
 <p class="note" data-t="moderation"></p><p class="note" id="amsg" role="status"></p><button class="btn" id="aok" data-t="envoyer"></button></form></dialog>
 
+<dialog id="wachoix"><div class="dh"><h3 data-t="choisirNum"></h3><button type="button" class="x" data-close>✕</button></div><div id="walist"></div></dialog>
+
 <dialog id="ticket"><div class="paper"><p class="eyebrow" data-t="montrezEcran"></p><img src="img/facade.jpg" alt=""><h3 id="ttitre"></h3><div id="tlines"></div><div class="total big"><span>Total</span><span id="ttotal"></span></div><div id="tmsg" dir="auto"></div><p class="note" id="theure"></p></div><button type="button" class="btn o" id="retour" data-t="retour"></button></dialog>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.0/dist/umd/supabase.js"></script>
-<script src="config.js?v=1795987686"></script><script src="store.js?v=1795987686"></script><script src="i18n.js?v=1795987686"></script><script src="app.js?v=1795987686"></script>
+<script src="config.js?v=1795987806"></script><script src="store.js?v=1795987806"></script><script src="i18n.js?v=1795987806"></script><script src="app.js?v=1795987806"></script>
 </body></html>
