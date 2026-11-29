@@ -14,7 +14,7 @@ window.SITE = {
   FACEBOOK: "",    // lien complet de la page
   INSTAGRAM: "",
   TIKTOK: "",
-  AVIS_GOOGLE: "", // lien "laisser un avis"
+  AVIS_GOOGLE: "https://search.google.com/local/writereview?placeid=ChIJLQ1yK9MleQ0R5qGHKqDUvtw", // lien "laisser un avis"
   // Horaires : 0 = dimanche ... 6 = samedi. Exemple : { 0: [["09:00","12:30"],["14:00","20:00"]], 5: [] }
   HORAIRES: null
 };

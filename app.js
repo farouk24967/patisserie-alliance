@@ -181,6 +181,11 @@
     }));
   }
 
+  function avis() {
+    $('avis').hidden = !S.AVIS_GOOGLE;
+    if (S.AVIS_GOOGLE) $('avislien').href = S.AVIS_GOOGLE;
+  }
+
   function translate() {
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
@@ -189,7 +194,7 @@
     [...$('langs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
     $('occ').replaceChildren(...Object.keys(OCC).filter(k => k !== 'macommande').map(k => el('button', { type: 'button', onclick: () => reserve(k) }, el('span', { textContent: OCC[k] }), t(k))));
     $('rlibre').placeholder = t('libre'); $('rlibre').setAttribute('aria-label', t('libre'));
-    drawModes(); drawTypes(); drawTabs(); socials(); links(); status(); menu(); basket(); sticky();
+    drawModes(); drawTypes(); drawTabs(); socials(); avis(); links(); status(); menu(); basket(); sticky();
     const tel = $('appel').href; $('rcall').href = tel;
     $('wafloat').hidden = !S.WHATSAPP; $('wafloat').href = 'https://wa.me/' + S.WHATSAPP;
     document.querySelectorAll('[data-resa]').forEach(b => b.hidden = !S.WHATSAPP);
