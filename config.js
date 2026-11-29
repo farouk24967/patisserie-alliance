@@ -18,3 +18,9 @@ window.SITE = {
   // Horaires : 0 = dimanche ... 6 = samedi. Exemple : { 0: [["09:00","12:30"],["14:00","20:00"]], 5: [] }
   HORAIRES: null
 };
+
+// Les magasins (position Google Maps). La première position correspond au 0541 41 30 42.
+window.MAGASINS = [
+  { nom: "Pâtisserie Alliance 1", adresse: "adr1", tel: "0541 41 30 42", lat: 35.3014464, lng: -1.3794176, placeId: "ChIJLQ1yK9MleQ0R5qGHKqDUvtw" },
+  { nom: "Pâtisserie Alliance 2", adresse: "adr2", tel: "0652 30 76 06", lat: 35.3041953, lng: -1.3597135, placeId: "ChIJ3zAdf5MveQ0RciCdeYdfcPY" }
+];

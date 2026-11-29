@@ -10,3 +10,6 @@ window.TEXTES.fr.autres='Autres';window.TEXTES.en.autres='Others';window.TEXTES.
 Object.assign(window.TEXTES.fr,{avisTitre:'Votre avis compte',avisTxt:'Vous avez goûté nos douceurs ? Donnez-nous votre note sur Google.',avisBtn:'Noter sur Google'});
 Object.assign(window.TEXTES.en,{avisTitre:'Your opinion matters',avisTxt:'Tried our sweets? Rate us on Google.',avisBtn:'Rate us on Google'});
 Object.assign(window.TEXTES.ar,{avisTitre:'رأيكم يهمنا',avisTxt:'هل تذوقتم حلوياتنا؟ قيّمونا على Google.',avisBtn:'قيّمنا على Google'});
+Object.assign(window.TEXTES.fr,{itineraire:'Itinéraire',adr1:"Boulevard Larbi Ben M'hidi, devant Sonelgaz",adr2:'Boulevard de Sidi Sohbi (RN 22)',maisonTxt:"Retrouvez-nous dans nos deux magasins à Béni-Saf : boulevard Larbi Ben M'hidi et boulevard de Sidi Sohbi."});
+Object.assign(window.TEXTES.en,{itineraire:'Directions',adr1:"Larbi Ben M'hidi boulevard, in front of Sonelgaz",adr2:'Sidi Sohbi boulevard (RN 22)',maisonTxt:"Visit our two shops in Beni Saf: Larbi Ben M'hidi boulevard and Sidi Sohbi boulevard."});
+Object.assign(window.TEXTES.ar,{itineraire:'الاتجاهات',adr1:'شارع العربي بن مهيدي، مقابل سونلغاز',adr2:'شارع سيدي الصحبي (الطريق الوطني 22)',maisonTxt:'تجدوننا في محلينا ببني صاف: شارع العربي بن مهيدي وشارع سيدي الصحبي.'});

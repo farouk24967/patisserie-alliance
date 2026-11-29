@@ -159,7 +159,6 @@
     $('appel').href = 'tel:' + tel;
     const list = [
       ['📞', t('appeler'), S.TELEPHONE, 'tel:' + tel],
-      ['📍', t('trouver'), t('adresse'), 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent("Rue Larbi Ben M'hidi Beni Saf")],
       ['💬', 'WhatsApp', S.TELEPHONE, S.WHATSAPP && 'https://wa.me/' + S.WHATSAPP],
       ['📘', 'Facebook', t('suivre'), S.FACEBOOK], ['📸', 'Instagram', t('suivre'), S.INSTAGRAM],
       ['🎵', 'TikTok', t('suivre'), S.TIKTOK], ['⭐', t('avis'), 'Google', S.AVIS_GOOGLE],
@@ -186,6 +185,19 @@
     if (S.AVIS_GOOGLE) $('avislien').href = S.AVIS_GOOGLE;
   }
 
+  // Les deux magasins : carte et itinéraire
+  function shops() {
+    $('shops').replaceChildren(...(window.MAGASINS || []).map(m => {
+      // L'adresse peut être un code traduit (adr1, adr2) ou un texte libre
+      const adresse = t(m.adresse) || m.adresse;
+      const map = el('iframe', { src: 'https://maps.google.com/maps?q=' + m.lat + ',' + m.lng + '&z=16&hl=' + lang + '&output=embed', title: m.nom, loading: 'lazy' });
+      const go = el('a', { className: 'btn', target: '_blank', rel: 'noopener', textContent: '🧭 ' + t('itineraire'),
+        href: 'https://www.google.com/maps/dir/?api=1&destination=' + m.lat + ',' + m.lng + '&destination_place_id=' + m.placeId });
+      const call = el('a', { className: 'tel', href: 'tel:+213' + m.tel.replace(/\s/g, '').replace(/^0/, ''), textContent: m.tel, dir: 'ltr' });
+      return el('article', { className: 'shop' }, map, el('div', {}, el('h3', { textContent: m.nom, dir: 'ltr' }), el('p', { textContent: adresse }), call, go));
+    }));
+  }
+
   function translate() {
     document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-t]').forEach(e => e.textContent = t(e.dataset.t));
@@ -194,7 +206,7 @@
     [...$('langs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
     $('occ').replaceChildren(...Object.keys(OCC).filter(k => k !== 'macommande').map(k => el('button', { type: 'button', onclick: () => reserve(k) }, el('span', { textContent: OCC[k] }), t(k))));
     $('rlibre').placeholder = t('libre'); $('rlibre').setAttribute('aria-label', t('libre'));
-    drawModes(); drawTypes(); drawTabs(); socials(); avis(); links(); status(); menu(); basket(); sticky();
+    drawModes(); drawTypes(); drawTabs(); socials(); avis(); shops(); links(); status(); menu(); basket(); sticky();
     const tel = $('appel').href; $('rcall').href = tel;
     $('wafloat').hidden = !S.WHATSAPP; $('wafloat').href = 'https://wa.me/' + S.WHATSAPP;
     document.querySelectorAll('[data-resa]').forEach(b => b.hidden = !S.WHATSAPP);
