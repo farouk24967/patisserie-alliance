@@ -37,9 +37,16 @@
       return [...new Set(read().map(p => p.categorie).filter(Boolean))].map(nom => ({ id: nom, nom }));
     };
     const writeCats = l => { try { localStorage.setItem(CK, JSON.stringify(l)); } catch (e) { throw new Error('Mémoire du mode essai pleine ou bloquée.'); } };
+    const AK = 'alliance_avis';
+    const readAvis = () => { try { return JSON.parse(localStorage.getItem(AK)) || []; } catch (e) { return []; } };
+    const writeAvis = l => { try { localStorage.setItem(AK, JSON.stringify(l)); } catch (e) { throw new Error('Mémoire du mode essai pleine ou bloquée.'); } };
     const moveProducts = (from, to) => write(read().map(p => p.categorie === from ? { ...p, categorie: to } : p));
     window.Store = {
       demo,
+      async reviews() { return readAvis(); },
+      async addReview(a) { writeAvis([{ ...a, id: Date.now().toString(36), approuve: false }, ...readAvis()]); },
+      async publishReview(a, approuve) { writeAvis(readAvis().map(x => x.id === a.id ? { ...x, approuve } : x)); },
+      async removeReview(a) { writeAvis(readAvis().filter(x => x.id !== a.id)); },
       async categories() { return readCats(); },
       async saveCategory(c) {
         const l = readCats();
@@ -68,7 +75,7 @@
 
   if (!window.supabase) {
     const fail = async () => { throw new Error('Connexion au service impossible. Vérifiez Internet.'); };
-    window.Store = { demo, categories: fail, saveCategory: fail, removeCategory: fail, list: fail, save: fail, remove: fail, isAdmin: fail, login: fail, logout: fail };
+    window.Store = { demo, reviews: fail, addReview: fail, publishReview: fail, removeReview: fail, categories: fail, saveCategory: fail, removeCategory: fail, list: fail, save: fail, remove: fail, isAdmin: fail, login: fail, logout: fail };
     return;
   }
   const db = window.supabase.createClient(c.SUPABASE_URL, c.SUPABASE_KEY);
@@ -76,6 +83,10 @@
   const bucket = () => db.storage.from('produits');
   window.Store = {
     demo,
+    async reviews() { return check(await db.from('avis').select('*').order('created_at', { ascending: false })); },
+    async addReview(a) { check(await db.from('avis').insert({ nom: a.nom, note: a.note, texte: a.texte })); },
+    async publishReview(a, approuve) { if (!check(await db.from('avis').update({ approuve }).eq('id', a.id).select()).length) throw new Error('Modification refusée.'); },
+    async removeReview(a) { if (!check(await db.from('avis').delete().eq('id', a.id).select()).length) throw new Error('Suppression refusée.'); },
     async categories() { return check(await db.from('categories').select('*').order('created_at')); },
     async saveCategory(c) {
       const q = c.id ? db.from('categories').update({ nom: c.nom }).eq('id', c.id) : db.from('categories').insert({ nom: c.nom });

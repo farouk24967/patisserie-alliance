@@ -70,3 +70,22 @@ as $$ begin
 end $$;
 create trigger categories_produits after update of nom or delete on public.categories
 for each row execute function public.suivre_categorie();
+
+-- ===== AVIS DES CLIENTS =====
+create table public.avis (
+  id uuid primary key default gen_random_uuid(),
+  created_at timestamptz not null default now(),
+  nom text not null check (char_length(btrim(nom)) between 1 and 40),
+  note int not null check (note between 1 and 5),
+  texte text not null check (char_length(btrim(texte)) between 3 and 300),
+  approuve boolean not null default false
+);
+alter table public.avis enable row level security;
+revoke all on public.avis from anon, authenticated;
+grant select on public.avis to anon, authenticated;
+grant insert (nom, note, texte) on public.avis to anon, authenticated;
+grant update (approuve), delete on public.avis to authenticated;
+create policy "avis lecture" on public.avis for select using (approuve or public.is_admin());
+create policy "avis envoi" on public.avis for insert to anon, authenticated with check (not approuve);
+create policy "avis publication" on public.avis for update to authenticated using (public.is_admin()) with check (public.is_admin());
+create policy "avis suppression" on public.avis for delete to authenticated using (public.is_admin());

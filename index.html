@@ -25,9 +25,19 @@
 <section id="maison"><div class="w maison"><div><h2 data-t="maison"></h2><p data-t="maisonTxt"></p></div>
 <img src="img/vitrine.jpg" alt="Vitrine de gâteaux"></div></section>
 <section id="occasions" class="pink"><div class="w"><h2 data-t="occTitre"></h2><p class="lead" data-t="occTxt"></p><div class="occ" id="occ"></div></div></section>
-<section id="avis" class="white" hidden><div class="w"><h2 data-t="avisTitre"></h2><p class="lead" data-t="avisTxt"></p><p class="stars" aria-hidden="true">★★★★★</p><a class="btn" id="avislien" target="_blank" rel="noopener" data-t="avisBtn"></a></div></section>
+<section id="avis" class="white"><div class="w"><h2 data-t="avisTitre"></h2><p class="lead" data-t="avisTxt"></p>
+<div class="reviews" id="reviews"></div><p class="lead" id="noreview" data-t="premier" hidden></p>
+<div class="btns center"><button type="button" class="btn" id="ecrire" data-t="ecrire"></button><a class="btn o" id="avislien" target="_blank" rel="noopener" data-t="avisBtn" hidden></a></div></div></section>
 <section id="contact"><div class="w"><h2 data-t="trouver"></h2><div class="shops" id="shops"></div><div class="links" id="links"></div></div></section>
-<footer><p class="fname">Pâtisserie Alliance</p><p data-t="suivre"></p><div class="socials" id="socials"></div><p dir="ltr">© 2026 Pâtisserie Alliance · Béni-Saf</p></footer>
+<footer class="site">
+<div class="w cta"><div><h2 data-t="ctaTitre"></h2><p data-t="ctaTxt"></p></div><button type="button" class="btn" data-resa data-t="reserver"></button></div>
+<div class="w cols">
+<div><p class="fname">Pâtisserie Alliance</p><p data-t="slogan"></p><div class="socials" id="socials"></div></div>
+<div><h3 data-t="explorer"></h3><a href="#carte" data-t="carte"></a><a href="#maison" data-t="maison"></a><a href="#occasions" data-t="occasions"></a><a href="#avis" data-t="avisNav"></a></div>
+<div><h3 data-t="magasins"></h3><div id="fshops"></div></div>
+</div>
+<div class="w bottom"><span dir="ltr">© 2026 Pâtisserie Alliance · Béni-Saf</span><a href="#accueil" data-t="haut"></a></div>
+</footer>
 <a id="wafloat" target="_blank" rel="noopener" aria-label="WhatsApp" hidden>💬</a>
 <button id="cartbar" hidden></button>
 
@@ -52,6 +62,12 @@
 <div id="libre" hidden><textarea class="field" id="rlibre" rows="6" maxlength="600"></textarea></div>
 <div class="preview"><small data-t="apercu"></small><div id="rmsg" dir="auto"></div></div>
 <a class="btn wa" id="rsend" target="_blank" rel="noopener" data-t="whatsapp"></a><a class="btn o" id="rcall" data-t="appeler"></a></dialog>
+
+<dialog id="noter"><form id="nf"><div class="dh"><h3 data-t="ecrire"></h3><button type="button" class="x" data-close>✕</button></div>
+<div class="pick" id="pick" role="group"></div>
+<div class="fields"><label class="full"><span data-t="votreNom"></span><input class="field" id="anom" required maxlength="40"></label>
+<label class="full"><span data-t="votreAvis"></span><textarea class="field" id="atexte" required minlength="3" maxlength="300" rows="3"></textarea></label></div>
+<p class="note" data-t="moderation"></p><p class="note" id="amsg" role="status"></p><button class="btn" id="aok" data-t="envoyer"></button></form></dialog>
 
 <dialog id="ticket"><div class="paper"><p class="eyebrow" data-t="montrezEcran"></p><img src="img/facade.jpg" alt=""><h3 id="ttitre"></h3><div id="tlines"></div><div class="total big"><span>Total</span><span id="ttotal"></span></div><div id="tmsg" dir="auto"></div><p class="note" id="theure"></p></div><button type="button" class="btn o" id="retour" data-t="retour"></button></dialog>
 

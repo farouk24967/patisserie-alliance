@@ -180,9 +180,33 @@
     }));
   }
 
+  // Avis : écrits par les clients, affichés après validation par le gérant (4 au maximum)
+  let reviews = null, stars = 0;
   function avis() {
-    $('avis').hidden = !S.AVIS_GOOGLE;
+    $('avislien').hidden = !S.AVIS_GOOGLE;
     if (S.AVIS_GOOGLE) $('avislien').href = S.AVIS_GOOGLE;
+    const shown = (reviews || []).filter(a => a.approuve).slice(0, 4);
+    $('reviews').replaceChildren(...shown.map(a => el('figure', { className: 'review' },
+      el('div', { className: 'note5', title: a.note + '/5', textContent: '★'.repeat(a.note) + '☆'.repeat(5 - a.note) }),
+      el('blockquote', { textContent: a.texte, dir: 'auto' }),
+      el('figcaption', {}, el('i', { textContent: [...a.nom.trim()][0].toUpperCase() }), el('b', { textContent: a.nom, dir: 'auto' })))));
+    $('noreview').hidden = reviews === null || shown.length > 0;
+    drawStars();
+  }
+  const loadReviews = () => Store.reviews().then(l => { reviews = l; avis(); }).catch(e => console.error(e));
+  function drawStars() {
+    $('pick').setAttribute('aria-label', t('votreNote'));
+    $('pick').replaceChildren(...[1, 2, 3, 4, 5].map(n => {
+      const b = btn(n <= stars ? 'on' : '', '★', () => { stars = n; $('amsg').textContent = ''; drawStars(); }, n + '/5');
+      b.setAttribute('aria-pressed', n === stars); return b;
+    }));
+  }
+
+  // Les magasins dans le pied de page
+  function footerShops() {
+    $('fshops').replaceChildren(...(window.MAGASINS || []).map(m => el('p', {},
+      el('a', { target: '_blank', rel: 'noopener', href: 'https://www.google.com/maps/dir/?api=1&destination=' + m.lat + ',' + m.lng + '&destination_place_id=' + m.placeId, textContent: '📍 ' + (t(m.adresse) || m.adresse) }),
+      el('a', { href: 'tel:+213' + m.tel.replace(/\s/g, '').replace(/^0/, ''), textContent: '📞 ' + m.tel, dir: 'ltr' }))));
   }
 
   // Les deux magasins : carte et itinéraire
@@ -206,7 +230,7 @@
     [...$('langs').children].forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
     $('occ').replaceChildren(...Object.keys(OCC).filter(k => k !== 'macommande').map(k => el('button', { type: 'button', onclick: () => reserve(k) }, el('span', { textContent: OCC[k] }), t(k))));
     $('rlibre').placeholder = t('libre'); $('rlibre').setAttribute('aria-label', t('libre'));
-    drawModes(); drawTypes(); drawTabs(); socials(); avis(); shops(); links(); status(); menu(); basket(); sticky();
+    drawModes(); drawTypes(); drawTabs(); socials(); avis(); shops(); footerShops(); links(); status(); menu(); basket(); sticky();
     const tel = $('appel').href; $('rcall').href = tel;
     $('wafloat').hidden = !S.WHATSAPP; $('wafloat').href = 'https://wa.me/' + S.WHATSAPP;
     document.querySelectorAll('[data-resa]').forEach(b => b.hidden = !S.WHATSAPP);
@@ -228,6 +252,19 @@
   $('resa').addEventListener('input', preview);
   document.querySelectorAll('[data-resa]').forEach(b => b.onclick = () => reserve());
   document.querySelectorAll('.w h2, .maison img, #occ, #links').forEach(reveal);
+  $('ecrire').onclick = () => { $('amsg').textContent = ''; $('noter').showModal(); };
+  $('nf').onsubmit = async e => {
+    e.preventDefault();
+    const nom = $('anom').value.trim(), texte = $('atexte').value.trim();
+    if (!stars) return $('amsg').textContent = t('choisir');
+    if (!nom || texte.length < 3) return $('amsg').textContent = t('incomplet');
+    $('aok').disabled = true;
+    try { await Store.addReview({ nom, texte, note: stars }); $('nf').reset(); stars = 0; drawStars(); $('amsg').textContent = t('recu'); }
+    catch (err) { console.error(err); $('amsg').textContent = t('echec'); }
+    finally { $('aok').disabled = false; }
+  };
+  loadReviews();
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadReviews(); });
   $('rdate').min = new Date().toLocaleDateString('en-CA', { timeZone: 'Africa/Algiers' });
   window.addEventListener('resize', sticky);
   setInterval(status, 60000);

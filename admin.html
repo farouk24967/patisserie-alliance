@@ -28,7 +28,7 @@ button.s{background:#f1e4ec;color:var(--nuit);padding:8px 14px}button:disabled{o
 #demo{background:#ffe9b8;padding:10px 16px;text-align:center}
 #login{max-width:380px;margin:40px auto}
 #login form button{margin-top:16px;width:100%}
-#catbox{grid-column:1/-1}#cf{display:flex;gap:10px}#cf input{flex:1;min-width:0;margin:0}#cats{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+#catbox,#avisbox{grid-column:1/-1}#cf{display:flex;gap:10px}#cf input{flex:1;min-width:0;margin:0}#cats{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .cat{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border:1px solid #e5d3dd;border-radius:14px;padding:8px 12px;overflow-wrap:anywhere}
 @media(max-width:760px){main{grid-template-columns:1fr}}
 </style></head><body>
@@ -39,6 +39,7 @@ button.s{background:#f1e4ec;color:var(--nuit);padding:8px 14px}button:disabled{o
 <label>Mot de passe<input type="password" id="pass" autocomplete="current-password" required></label>
 <button>Se connecter</button></form></section>
 <main id="app" hidden>
+<section class="box" id="avisbox"><h2 id="avistitre">Avis des clients</h2><div id="avislist"></div></section>
 <section class="box" id="catbox"><h2>Catégories</h2>
 <form id="cf"><input id="cnom" required maxlength="40" placeholder="Nouvelle catégorie" aria-label="Nouvelle catégorie"><button>Ajouter</button></form>
 <div id="cats"></div></section>
@@ -88,6 +89,20 @@ function render(){
   }));
   if(!shown.length) $('list').append(el('p',{textContent:items.length?'Aucun résultat.':'Aucun produit. Ajoutez le premier.'}));
 }
+async function loadReviews(){
+  let list;
+  try{ list=await Store.reviews(); }catch(e){ $('avislist').replaceChildren(el('p',{textContent:e.message})); return; }
+  const waiting=list.filter(a=>!a.approuve).length;
+  $('avistitre').textContent='Avis des clients'+(waiting?' ('+waiting+' en attente)':'');
+  $('avislist').replaceChildren(...list.map(a=>{
+    const b1=el('button',{type:'button',className:'s',textContent:a.approuve?'Masquer':'Publier'});
+    b1.onclick=()=>change(async()=>{ await Store.publishReview(a,!a.approuve); await loadReviews(); },a.approuve?'Avis masqué.':'Avis publié.');
+    const b2=el('button',{type:'button',className:'s',textContent:'Supprimer'});
+    b2.onclick=()=>{ if(confirm('Supprimer cet avis ?')) change(async()=>{ await Store.removeReview(a); await loadReviews(); },'Avis supprimé.'); };
+    return el('div',{className:'item'},el('div',{className:'t'},el('b',{textContent:a.nom+' · '+'★'.repeat(a.note)}),el('small',{textContent:a.texte}),el('small',{textContent:a.approuve?'Publié':'En attente'})),b1,b2);
+  }));
+  if(!list.length) $('avislist').append(el('p',{textContent:'Aucun avis pour le moment.'}));
+}
 function drawCats(){
   const chosen=$('categorie').value;
   const names=[...new Set([...categories.map(c=>c.nom),...items.map(p=>p.categorie).filter(Boolean)])];
@@ -113,7 +128,7 @@ function drawCats(){
   if(!categories.length) $('cats').append(el('p',{textContent:'Aucune catégorie.'}));
 }
 async function change(action,done){ try{ await action(); say(done); }catch(e){ say(e.message); } }
-async function load(){ [items,categories]=await Promise.all([Store.list(),Store.categories()]); drawCats(); render(); }
+async function load(){ [items,categories]=await Promise.all([Store.list(),Store.categories()]); drawCats(); render(); await loadReviews(); }
 $('cf').onsubmit=ev=>{
   ev.preventDefault(); const nom=$('cnom').value.trim(); if(!nom) return;
   change(async()=>{ await Store.saveCategory({nom}); $('cnom').value=''; await load(); $('categorie').value=nom; },'Catégorie ajoutée.');
