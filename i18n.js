@@ -19,3 +19,6 @@ Object.assign(window.TEXTES.ar, {"avisTxt": "شاركونا تجربتكم: رأ
 window.TEXTES.fr.choisirNum="Choisissez le numéro WhatsApp";
 window.TEXTES.en.choisirNum="Choose a WhatsApp number";
 window.TEXTES.ar.choisirNum="اختر رقم واتساب";
+Object.assign(window.TEXTES.fr, {"gavisN": "avis Google au", "gsource": "Sélection d'avis Google du magasin 1, traduits en anglais par Google.", "gtous": "Voir tous les avis sur Google", "premier": "Aucun avis publié directement sur le site pour le moment."});
+Object.assign(window.TEXTES.en, {"gavisN": "Google reviews as of", "gsource": "Selected Google reviews of shop 1, translated into English by Google.", "gtous": "See all reviews on Google", "premier": "No review posted directly on this site yet."});
+Object.assign(window.TEXTES.ar, {"gavisN": "تقييما على Google بتاريخ", "gsource": "آراء مختارة من Google للمحل 1، ترجمها Google إلى الإنجليزية.", "gtous": "عرض كل الآراء على Google", "premier": "لا توجد آراء منشورة مباشرة على الموقع بعد."});

@@ -200,14 +200,25 @@
 
   // Avis : écrits par les clients, affichés après validation par le gérant (4 au maximum)
   let reviews = null, stars = 0;
+  const card = a => el('figure', { className: 'review' },
+    el('div', { className: 'note5', title: a.note + '/5', textContent: '★'.repeat(a.note) + '☆'.repeat(5 - a.note) }),
+    el('blockquote', { textContent: a.texte, dir: 'auto' }),
+    el('figcaption', {}, el('i', { textContent: [...a.nom.trim()][0].toUpperCase() }), el('b', { textContent: a.nom, dir: 'auto' })));
+  // Avis copiés depuis Google (voir config.js)
+  function googleReviews() {
+    const G = window.GOOGLE_AVIS;
+    $('gavis').hidden = !G;
+    if (!G) return;
+    $('gnote').replaceChildren(el('b', { textContent: G.note.toLocaleString('fr-FR') + ' / 5', dir: 'ltr' }), el('span', { textContent: G.total + ' ' + t('gavisN') + ' ' + G.date }));
+    $('greviews').replaceChildren(...G.liste.map(a => { const c = card(a); c.querySelector('blockquote').lang = 'en'; return c; }));
+    $('gall').href = G.lien;
+  }
   function avis() {
     $('avislien').hidden = !S.AVIS_GOOGLE;
     if (S.AVIS_GOOGLE) $('avislien').href = S.AVIS_GOOGLE;
     const shown = (reviews || []).filter(a => a.approuve).slice(0, 4);
-    $('reviews').replaceChildren(...shown.map(a => el('figure', { className: 'review' },
-      el('div', { className: 'note5', title: a.note + '/5', textContent: '★'.repeat(a.note) + '☆'.repeat(5 - a.note) }),
-      el('blockquote', { textContent: a.texte, dir: 'auto' }),
-      el('figcaption', {}, el('i', { textContent: [...a.nom.trim()][0].toUpperCase() }), el('b', { textContent: a.nom, dir: 'auto' })))));
+    $('reviews').replaceChildren(...shown.map(card));
+    googleReviews();
     $('noreview').hidden = reviews === null || shown.length > 0;
     drawStars();
   }
